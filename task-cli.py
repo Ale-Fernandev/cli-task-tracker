@@ -149,8 +149,29 @@ def mark_task(command, id): # Marks a task as done or in-progress with default b
     print(f"Task {task_id} has been updated to be {updated_status}")
 
 
-def list_tasks(): # Reads and prints all tasks
-    pass
+def list_tasks(filter_data): # Reads and prints all tasks
+    
+    path = Path("tasks.json")
+
+    if not path.exists():
+        print("Error: There are no tasks to list")
+        return
+    
+    with path.open("r") as f:
+        tasks = json.load(f)
+    
+    status_filter = filter_data[0] if filter_data else None
+
+    if status_filter not in ["todo", "done", "in-progress"]:
+        print(f"Invalid status filter '{status_filter}'. Showing all tasks instead.")
+        status_filter = None
+
+    for task in tasks:
+        if not status_filter or task["status"] == status_filter:
+            print(f"[{task['status']}] {task['id']}: {task['description']}")
+
+
+
 
 
 
@@ -209,6 +230,8 @@ def main():
         else:
             mark_task(args.command, args.data)
 
+    elif args.command == "list":
+        list_tasks(args.data)
 
 
 
