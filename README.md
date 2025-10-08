@@ -7,11 +7,11 @@ Tasks are stored in a `tasks.json` file, and you can **add, update, delete, mark
 
 ## Features
 
-- **Add tasks** with a description.                                                   -> python task-cli.py add "Buy eggs"
-- **Update tasks** by ID.                                                             -> python task-cli.py update [id] "Buy milk"
-- **Delete tasks** by ID.                                                             -> python task-cli.py del [id]
-- **Mark tasks** as `done` or `in-progress`.                                          -> python task-cli.py mark-done // mark-in-progress [id] 
-- **List tasks**, optionally filtered by status (`todo`, `done`, `in-progress`).      -> python task-cli.py list // list done // list in-progress
+- **Add tasks** with a description.                                                   -> tasker add "Buy eggs"
+- **Update tasks** by ID.                                                             -> tasker update [id] "Buy milk"
+- **Delete tasks** by ID.                                                             -> tasker del [id]
+- **Mark tasks** as `done` or `in-progress`.                                          -> tasker mark-done // mark-in-progress [id] 
+- **List tasks**, optionally filtered by status (`todo`, `done`, `in-progress`).      -> tasker list // list done // list in-progress
 - Tasks are automatically timestamped with creation and last update time.
 
 ---
