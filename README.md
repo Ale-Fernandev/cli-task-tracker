@@ -25,12 +25,7 @@ Tasks are stored in a `tasks.json` file, and you can **add, update, delete, mark
 
 ## Installation
 
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
-```
+pip install git+https://github.com/Ale-Fernandev/tasker.git
 
 ## Notes
 
