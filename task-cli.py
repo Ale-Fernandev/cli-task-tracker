@@ -108,8 +108,46 @@ def del_task(id): # Removes a task
 
  
 
-def mark_task(): # Marks a task as done or in-progress with default being `todo`
-    pass
+def mark_task(command, id): # Marks a task as done or in-progress with default being `todo`
+    
+    path = Path("tasks.json")
+
+    if not path.exists():
+        print("Error: There are no tasks to be marked")
+        return
+
+    task_id = int(id[0])
+
+    with path.open("r") as f:
+        tasks = json.load(f)
+    
+    if command == "mark-done":
+        updated_status = "done"
+    
+    elif command == "mark-in-progress":
+        updated_status = "in-progress"
+    
+    else:
+        print("Error: Invalid command")
+        return
+    
+    found = False
+
+    for task in tasks:
+        if task["id"] == task_id:
+            task["status"] = updated_status
+            task["updatedAt"] = datetime.now().isoformat()
+            found = True
+            break
+    
+    if not found:
+        print(f"Error: Tasks with ID {task_id} was not found")
+
+    with path.open("w") as f:
+        json.dump(tasks, f, indent=4)
+        
+    print(f"Task {task_id} has been updated to be {updated_status}")
+
 
 def list_tasks(): # Reads and prints all tasks
     pass
@@ -127,7 +165,8 @@ def main():
         add "Buy Milk"      Add a new task (Provide a description of the task with " ")
         del 1               Delete task with ID 1 (Provide ID of task you want to delete)
         update 1 "Buy eggs" Update task with ID 1 (Provide ID of task + change in " ")
-        mark 1 done         Mark task with ID 1 as done
+        mark-done 1         Mark task with ID 1 as done
+        mark-in-progress    Mark task with ID 1 as in-progress
         list                List all tasks
         list done           List all done tasks
         list todo           List only tasks that need to be done
@@ -138,7 +177,7 @@ def main():
 )
     
     
-    parser.add_argument("command", choices=["add", "update", "del", "mark", "list"], help="Which action to perform")
+    parser.add_argument("command", choices=["add", "update", "del", "mark-in-progress", "mark-done", "list"], help="Which action to perform")
     parser.add_argument("data", nargs="*", help="Additional information to the command." )
     
     args = parser.parse_args()
@@ -163,6 +202,13 @@ def main():
             print("Error: You must provide the ID of the task you want to delete")
         else:
             del_task(args.data)
+    
+    elif args.command in ["mark-done", "mark-in-progress"]:
+        if not args.data:
+            print("Error: You must provide the ID of the tasks you wish to mark.")
+        else:
+            mark_task(args.command, args.data)
+
 
 
 
