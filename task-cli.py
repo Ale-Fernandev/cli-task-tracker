@@ -88,7 +88,7 @@ def del_task(id): # Removes a task
     with path.open("r") as f:
         tasks = json.load(f)
 
-    task_id = int(id)
+    task_id = int(id[0])
     deleted = False
 
     for task in tasks:
@@ -118,18 +118,21 @@ def list_tasks(): # Reads and prints all tasks
 
 def main():
     
-    parser = argparse.ArgumentParser(description="""
-Task Tracker CLI
+    parser = argparse.ArgumentParser(description=
+"""
 
-Commands:
-    add "Buy Milk"      Add a new task
-    del 1               Delete task with ID 1
-    update 1 "Buy eggs" Update task with ID 1
-    mark 1 done         Mark task with ID 1 as done
-    list                List all tasks
-    list done           List all done tasks
-    list todo           List only tasks that need to be done
-    list in-progress    List only tasks that are in-progress        
+    Task Tracker CLI
+
+    Commands:
+        add "Buy Milk"      Add a new task (Provide a description of the task with " ")
+        del 1               Delete task with ID 1 (Provide ID of task you want to delete)
+        update 1 "Buy eggs" Update task with ID 1 (Provide ID of task + change in " ")
+        mark 1 done         Mark task with ID 1 as done
+        list                List all tasks
+        list done           List all done tasks
+        list todo           List only tasks that need to be done
+        list in-progress    List only tasks that are in-progress   
+
 """,
     formatter_class=argparse.RawTextHelpFormatter
 )
