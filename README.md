@@ -24,8 +24,9 @@ Tasks are stored in a `tasks.json` file, and you can **add, update, delete, mark
 ---
 
 ## Installation
-
+```bash
 pip install git+https://github.com/Ale-Fernandev/tasker.git
+```
 
 ## Notes
 
